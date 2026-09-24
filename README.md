@@ -1,0 +1,48 @@
+# Package catalogs and GitHub connection
+
+Meadow package repositories use `package-catalog.json` at the root of their default branch. This is separate from the application's existing `catalog.json` files. Catalogs describe packages; archives are GitHub Release assets in the same repository. No GitHub Actions are needed.
+
+Start with [package-catalog.example.json](package-catalog.example.json). An empty packages array is valid. Add entries after uploading archives to a release:
+
+```json
+{
+  "packageId": "com.example.my-world",
+  "title": "My world",
+  "description": "A portable Meadow package",
+  "version": 1,
+  "minimumAppSchemaVersion": 34,
+  "releaseAssetId": 123456,
+  "sha256": "REPLACE_WITH_THE_ARCHIVE_SHA256"
+}
+```
+
+Find the numeric asset ID using `gh api repos/OWNER/REPO/releases`. Calculate the checksum using PowerShell `Get-FileHash .\my-package.zip -Algorithm SHA256`. Validate before committing:
+
+```powershell
+python .\validate_catalog.py .\package-catalog.json
+```
+
+Public catalogs need no GitHub login. Private catalogs require the signed-in user's permission to the repository; their URLs are added manually. A source disconnect affects only that source. Account disconnect removes the local credential and private discovery cache, but leaves installed records and edits intact. Disconnect does not revoke authorization on GitHub; users can revoke it in GitHub Settings → Applications.
+
+Only the built-in `breyhanaariel/Meadow-Packages` catalog can supply the `officialRepositories` list. Public and private catalogs cannot declare themselves official. Refresh is manual. Removing an official source persists until the user explicitly restores official sources.
+
+## Register Meadow's GitHub App
+
+The repository and the app's OAuth client registration are separate. Creating a repository does not create a Client ID.
+
+1. Open GitHub Settings → Developer settings → GitHub Apps → New GitHub App.
+2. Choose a unique Meadow app name and the Meadow repository as its homepage.
+3. Enable Device Flow. Disable webhooks if unused. The native flow does not need a callback server or a client secret in the Android app.
+4. Request repository **Contents: Read-only**. Metadata read access is implicit. Do not request write permissions.
+5. Allow installation on any account so other Meadow users can connect their own selected repositories. Install it on your account and select `Meadow-Private-Packages`.
+6. Copy the **Client ID**, not the App ID or a client secret, into local.properties:
+
+```properties
+GITHUB_CLIENT_ID=YOUR_PUBLIC_CLIENT_ID
+```
+
+Keep client secrets, private keys, and access tokens out of Gradle properties and source control. The Client ID itself is public configuration. Without it, public catalogs and local packages remain usable; GitHub sign-in explains that configuration is required.
+
+Private repository owners must install the GitHub App and grant it access to their chosen repositories before Meadow can read them. An inaccessible or revoked source must not erase installed content.
+
+Reference: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app
