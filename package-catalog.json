@@ -1,6 +1,16 @@
 {
   "format": "meadow-package-catalog",
   "version": 1,
-  "packages": [],
+  "packages": [
+    {
+      "packageId": "com.meadow.demo.wonderland",
+      "title": "Wonderland Demo Data",
+      "description": "Production-quality public-domain Alice novels and early film adaptations.",
+      "version": 26,
+      "minimumAppSchemaVersion": 32,
+      "releaseAssetId": 588648509,
+      "sha256": "531272ac55fb30e249810f668f63878c0244870c96c914da73829a32d3686600"
+    }
+  ],
   "officialRepositories": []
 }
