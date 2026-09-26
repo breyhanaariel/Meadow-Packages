@@ -7,7 +7,7 @@ from pathlib import Path
 
 def validate(catalog):
     assert catalog.get("format") == "meadow-package-catalog", "Unsupported catalog format"
-    assert catalog.get("version") == 1, "Unsupported catalog version"
+    assert type(catalog.get("version")) is int and catalog["version"] == 1, "Unsupported catalog version"
     packages = catalog.get("packages")
     assert isinstance(packages, list) and len(packages) <= 500, "Expected at most 500 packages"
     identities = set()
@@ -22,8 +22,11 @@ def validate(catalog):
         assert re.fullmatch(r"[a-fA-F0-9]{64}", package.get("sha256", "")), "Invalid SHA-256"
         assert type(package.get("releaseAssetId")) is int and package["releaseAssetId"] > 0, "Invalid release asset ID"
         assert type(package.get("minimumAppSchemaVersion")) is int and package["minimumAppSchemaVersion"] > 0, "Invalid schema version"
-    for repo in catalog.get("officialRepositories", []):
+    official = catalog.get("officialRepositories", [])
+    assert isinstance(official, list) and len(official) <= 100, "Expected at most 100 official repositories"
+    for repo in official:
         assert isinstance(repo, str) and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo), "Invalid repository"
+        assert all(part not in (".", "..") for part in repo.split("/")), "Invalid repository"
 
 
 if __name__ == "__main__":
