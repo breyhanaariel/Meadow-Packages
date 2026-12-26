@@ -46,3 +46,8 @@ Keep client secrets, private keys, and access tokens out of Gradle properties an
 Private repository owners must install the GitHub App and grant it access to their chosen repositories before Meadow can read them. An inaccessible or revoked source must not erase installed content.
 
 Reference: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app
+
+
+## Canonical demonstration package direction
+
+The Tea Party is the intended complete creative workspace package, containing the Wonderland universe and its associated projects; it is not a separate package for every project or a duplicate LMS publication dataset. Meadow owns authoring and scripts; LMS owns the independently seeded Wonderland consumption dataset. Keep the existing public catalog entry and release metadata unchanged until a compatible current-schema archive is built, validated, rights-cleared and authorized for distribution. The existing Wonderland Demo Data release is a historical package, not proof of compatibility with the current Meadow seed. Preserve its package identity for continuity assessment rather than registering an unverified duplicate. Public catalog entries must describe the archive actually offered. Private authoring and large media belong in authorized private package/media storage; do not include them in the public catalog or schema repository. No new Catalog Items are part of this reconciliation; Catalog data follows accepted Meadow M05. Package installation is distinct from LMS publication. No new release or media upload is implied by this documentation.
