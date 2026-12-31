@@ -1,16 +1,31 @@
 {
-  "format": "meadow-package-catalog",
-  "version": 1,
-  "packages": [
-    {
-      "packageId": "com.meadow.demo.wonderland",
-      "title": "Wonderland Demo Data",
-      "description": "Production-quality public-domain Alice novels and early film adaptations.",
-      "version": 26,
-      "minimumAppSchemaVersion": 32,
-      "releaseAssetId": 588648509,
-      "sha256": "531272ac55fb30e249810f668f63878c0244870c96c914da73829a32d3686600"
-    }
-  ],
-  "officialRepositories": []
+    "format":  "meadow-package-catalog",
+    "version":  1,
+    "packages":  [
+                     {
+                         "packageId":  "com.meadow.demo.wonderland",
+                         "title":  "Wonderland Demo Data",
+                         "description":  "Production-quality public-domain Alice novels and early film adaptations.",
+                         "version":  26,
+                         "minimumAppSchemaVersion":  32,
+                         "releaseAssetId":  588648509,
+                         "sha256":  "531272ac55fb30e249810f668f63878c0244870c96c914da73829a32d3686600"
+                     }
+                 ],
+    "officialRepositories":  [
+
+                             ],
+    "flutterPackages":  [
+                            {
+                                "packageId":  "com.meadow.demo.theteaparty",
+                                "title":  "The Tea Party",
+                                "description":  "Official Flutter creative workspace: Wonderland, fifteen projects, scripts and variants.",
+                                "version":  1,
+                                "target":  "flutter",
+                                "packageFormat":  "meadow-tea-party-workspace",
+                                "formatVersion":  1,
+                                "releaseAssetId":  975496421,
+                                "sha256":  "f61ca62aac06d5f64d7bcc3458ede4387d45e522198b9bcbbdd5c480f64b9a68"
+                            }
+                        ]
 }
